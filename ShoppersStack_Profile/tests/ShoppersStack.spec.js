@@ -31,22 +31,26 @@ test("shopper stack profile update",async({page})=>{
     ]);
     //Save
     const ImageName=downloadAll.suggestedFilename();
-    let downloadPath=path.join(__dirname,`../Downloads/${ImageName}`);
-    downloadAll.saveAs(downloadPath);
+    let ImagePath=path.join(__dirname,`../Downloads/${ImageName}`);
+    downloadAll.saveAs(ImagePath);
     console.log("ImageName: "+ImageName);
     console.log("__dirName: "+__dirname);
     console.log(`"Path: "../Downloads/${ImageName}`);
-    console.log("downloadPath: "+downloadPath);
+    console.log("downloadPath: "+ImagePath);
     
-    // //Home Page
-    // let accountSettingButton=page.locator("//button[@aria-label='Account settings']");
-    // await accountSettingButton.click();
-    // let myProfileText=page.locator("//li[text()='My Profile']");
-    // await myProfileText.click();
+    //Home Page
+    let accountSettingButton=page.locator("//button[@aria-label='Account settings']");
+    await accountSettingButton.click();
+    let myProfileText=page.locator("//li[text()='My Profile']");
+    await myProfileText.click();
     
-    // //My Profile Page
-    // let uploadPhoto=page.getByRole('img',{name:'Upload photo'});
-    // console.log("Count: "+uploadPhoto.count());
+    //My Profile Page
+    let uploadPhoto=page.getByRole('img',{name:'Upload photo'});
+    await uploadPhoto.click();
+    let chooseFile=page.locator("//input[@type='file']");
+    await chooseFile.setInputFiles(ImagePath);
+    let uploadButton=page.getByRole('button',{name:'upload'});
+    await uploadButton.click();
     
 
     await page.waitForTimeout(3000);
