@@ -6,17 +6,18 @@ import LoginPage from "../POM/LoginPage";
 import HomePage from "../POM/HomePage";
 import ProfilePage from "../POM/ProfilePage";
 import HelpPage from "../POM/HelpPage";
+import loginData from "../Data Driven/loginData.json"
 
 test("shopper stack profile update",async({page})=>{
 
     let dashBoardPageObj=new DashBoardPage(page);
-    await page.goto("https://shoppersstack.com/");
+    await page.goto(loginData.url);
     await dashBoardPageObj.HomeLoginButton.click();
 
     //Login Page
     let loginPageObj=new LoginPage(page);
-    await loginPageObj.emailTextBox.fill("soya37jansi@gmail.com");
-    await loginPageObj.passwordTextBox.fill("Admin@123");
+    await loginPageObj.emailTextBox.fill(loginData.userName);
+    await loginPageObj.passwordTextBox.fill(loginData.password);
     await loginPageObj.loginPageLoginButton.click();
     
     //Home Page
