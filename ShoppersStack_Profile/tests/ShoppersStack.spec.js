@@ -14,14 +14,20 @@ test("shopper stack profile update",async({page})=>{
     await dashBoardPageObj.HomeLoginButton.click();
 
     //Login Page
+    let BeforeLoginPage=path.join(__dirname,"../ScreenShot/BeforeLoginPage.png");
+    // let BeforeLoginPage="D:/visual Studio Code WorkSpace/vs playwright practice/ShoppersStack_Profile/ScreenShot/BeforeLoginPage.png";
+    await page.screenshot({path:BeforeLoginPage});
     login(page);
     //Home Page
     let homePageObj=new HomePage(page);
     let BeforeHelpCenterPath=path.join(__dirname,"../ScreenShot/BeforeHelpCenterLink.png");
-    await page.screenshot(BeforeHelpCenterPath);
+    await page.screenshot({path:BeforeHelpCenterPath});
     await homePageObj.helpCenterLink.click(); 
     let AfterHelpCenterPath=path.join(__dirname,"../ScreenShot/AfterHelpCenterLink.png");
-    await page.screenshot(AfterHelpCenterPath);
+    await page.screenshot({path:AfterHelpCenterPath});
+    console.log(BeforeHelpCenterPath);
+    console.log(AfterHelpCenterPath);
+    
 
     //Help Page
     let helpPageObj=new HelpPage(page);
