@@ -1,12 +1,11 @@
 import test, { expect } from "@playwright/test"
-import { log } from "node:console";
 import path from "node:path";
 import DashBoardPage from "../POM/DashBoardPage";
-import LoginPage from "../POM/LoginPage";
 import HomePage from "../POM/HomePage";
 import ProfilePage from "../POM/ProfilePage";
 import HelpPage from "../POM/HelpPage";
 import loginData from "../Data Driven/loginData.json"
+import {login} from "../Utility/BaseLogin";
 
 test("shopper stack profile update",async({page})=>{
 
@@ -15,14 +14,14 @@ test("shopper stack profile update",async({page})=>{
     await dashBoardPageObj.HomeLoginButton.click();
 
     //Login Page
-    let loginPageObj=new LoginPage(page);
-    await loginPageObj.emailTextBox.fill(loginData.userName);
-    await loginPageObj.passwordTextBox.fill(loginData.password);
-    await loginPageObj.loginPageLoginButton.click();
-    
+    login(page);
     //Home Page
     let homePageObj=new HomePage(page);
+    let BeforeHelpCenterPath=path.join(__dirname,"../ScreenShot/BeforeHelpCenterLink.png");
+    await page.screenshot(BeforeHelpCenterPath);
     await homePageObj.helpCenterLink.click(); 
+    let AfterHelpCenterPath=path.join(__dirname,"../ScreenShot/AfterHelpCenterLink.png");
+    await page.screenshot(AfterHelpCenterPath);
 
     //Help Page
     let helpPageObj=new HelpPage(page);
